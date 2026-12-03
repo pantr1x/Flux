@@ -1,0 +1,11 @@
+native : 12.8 MB private (Task Manager), 24.4 MB working set, 1 processes
+       12.8 MB  flux-native (pid 9004)
+native-liveserver : 62.3 MB private (Task Manager), 272.4 MB working set, 7 processes
+       25.9 MB  msedgewebview2 (pid 8536)
+       11.1 MB  flux-native (pid 5372)
+       10.2 MB  msedgewebview2#5 (pid 7344)
+        6.2 MB  msedgewebview2#3 (pid 1264)
+        4.6 MB  msedgewebview2#2 (pid 2340)
+        2.7 MB  msedgewebview2#4 (pid 10020)
+        1.5 MB  msedgewebview2#1 (pid 2444)
+Program size: 23.2 MB
