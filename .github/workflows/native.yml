@@ -438,7 +438,7 @@ jobs:
         run: |
           w="$RUNNER_TEMP/web"; ud="$RUNNER_TEMP/ud-native-preview"; mkdir -p "$w" "$ud"
           echo '<!DOCTYPE html><html><head><title>t</title><style>body{display:grid;grid-template-columns:1fr 1fr}</style></head><body><h1>Flux preview</h1><p>grid</p></body></html>' > "$w/index.html"
-          echo "{\"onboarded\":true,\"autoUpdate\":false,\"projects\":[{\"dir\":\"$w\"}],\"lastFolder\":\"$w\"}" > "$ud/settings.json"
+          echo "{\"onboarded\":true,\"autoUpdate\":false,\"livePreview\":\"native\",\"projects\":[{\"dir\":\"$w\"}],\"lastFolder\":\"$w\"}" > "$ud/settings.json"
           FLUX_USER_DATA="$ud" FLUX_TEST="2:open=index.html;4:run" LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a bash -c 'target/release/flux-native >/dev/null 2>"$RUNNER_TEMP/native-preview.err" & p=$!; sleep 15; kill -0 $p && echo alive > "$RUNNER_TEMP/native-preview.ok"; pgrep -x flux-preview > "$RUNNER_TEMP/native-helper.pid" || true; kill $p'
           tail -20 "$RUNNER_TEMP/native-preview.err"
           [ -s "$RUNNER_TEMP/native-preview.ok" ] || { echo "::error::Flux exited with the native Live Server preview"; exit 1; }

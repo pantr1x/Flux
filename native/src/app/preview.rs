@@ -94,7 +94,7 @@ impl Preview {
             #[cfg(target_os = "linux")]
             lfail: None,
             body: None,
-            native_on: true,
+            native_on: false,
             native: None,
             covered: false,
             away_since: None,
@@ -404,9 +404,10 @@ impl App {
         }
     }
 
-    // náhľad bez prehliadača (predvolený) – „panel“ = WebView2 / WebKitGTK s JavaScriptom, „browser“ = vlastný prehliadač
+    // predvolený je normálny prehliadač vo Fluxe („panel“ = WebView2 / WebKitGTK, JavaScript, všetko ako v Chrome);
+    // „native“ = ľahký náhľad bez prehliadača (blitz, bez JavaScriptu), „browser“ = vlastný prehliadač
     pub(super) fn native_preview(&self) -> bool {
-        !matches!(self.get("livePreview").as_str(), Some("panel" | "browser"))
+        self.get("livePreview").as_str() == Some("native")
     }
 
     // vložený WebView2: vytvorí ho, drží ho na mieste panela a skryje, keď je nad ním niečo z egui

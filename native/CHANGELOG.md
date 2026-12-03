@@ -2,6 +2,11 @@
 
 Flux Native is the new Flux written in Rust. It uses much less memory than Flux (one process instead of three) and keeps the same look, settings and projects.
 
+## 0.9.91
+
+- **Live Server shows the page in a real browser again** (Edge WebView2 on Windows, WebKit on Linux): everything looks exactly like in Chrome or Edge – old HTML attributes such as `<table border=2>`, forms and JavaScript included.
+- The light preview without a browser (less memory, no JavaScript) is still there: *Settings → Running → Live Server → Inside Flux – light*. To use Firefox, choose *In your browser*.
+
 ## 0.9.90
 
 - **Live Server only next to web files:** the page panel shows for HTML / CSS (and JS with an `index.html`) and images. Switch to Python, C# or any other language and it hides – the server keeps running (the address chip stays in the top bar) and the panel comes back when you open the page again.
